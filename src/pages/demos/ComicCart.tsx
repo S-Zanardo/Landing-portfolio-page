@@ -3,7 +3,8 @@ import { ArrowLeft, Trash2, ShoppingBag, CheckCircle, X, Loader2 } from 'lucide-
 import { Link } from 'react-router-dom';
 import { useComicCart } from '../../context/ComicCartContext';
 import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
+import { sendDemoEmail } from '../../lib/sendDemoEmail';
+import PrivacyNote from '../../components/PrivacyNote';
 
 export default function ComicCart() {
   const { items, removeFromCart, clearCart, cartTotal } = useComicCart();
@@ -30,20 +31,9 @@ export default function ComicCart() {
 
   const handleCheckoutSubmit = async (e: React.FormEvent | React.MouseEvent) => {
     e.preventDefault();
-    console.log("Checkout submission started with form:", checkoutForm);
     setIsSubmittingCheckout(true);
     
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      console.log("Checking EmailJS Keys for Checkout:", { 
-        hasServiceId: !!serviceId, 
-        hasTemplateId: !!templateId, 
-        hasPublicKey: !!publicKey 
-      });
-
       const orderDetails = items.map(item => `${item.quantity}x ${item.title} (${item.price})`).join('\n');
       const total = (cartTotal + (cartTotal > 50 ? 0 : 15)).toFixed(2);
 
@@ -54,22 +44,8 @@ export default function ComicCart() {
         message: `Shipping Address:\n${checkoutForm.address}\n\nOrder Details:\n${orderDetails}\n\nTotal: $${total}`
       };
 
-      console.log("Sending to EmailJS with params:", templateParams);
+      await sendDemoEmail(templateParams);
 
-      if (serviceId && templateId && publicKey) {
-        const response = await emailjs.send(
-          serviceId,
-          templateId,
-          templateParams,
-          publicKey
-        );
-        console.log("EmailJS Success Response:", response);
-      } else {
-        console.warn("EmailJS keys missing. Simulating email sending.");
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      }
-
-      console.log("Checkout process completed successfully. Clearing cart and showing success message.");
       setCheckoutSuccess(true);
       setCheckoutForm({ name: '', email: '', address: '' });
       clearCart();
@@ -275,8 +251,8 @@ export default function ComicCart() {
                   
                   <div className="space-y-4 text-left">
                     <div>
-                      <label className="block text-black font-black uppercase mb-1">Full Name</label>
-                      <input 
+                      <label htmlFor="ComicCart-name" className="block text-black font-black uppercase mb-1">Full Name</label>
+                      <input id="ComicCart-name" autoComplete="name" 
                         type="text" 
                         value={checkoutForm.name}
                         onChange={(e) => setCheckoutForm({...checkoutForm, name: e.target.value})}
@@ -287,8 +263,8 @@ export default function ComicCart() {
                     </div>
                     
                     <div>
-                      <label className="block text-black font-black uppercase mb-1">Email Address</label>
-                      <input 
+                      <label htmlFor="ComicCart-email" className="block text-black font-black uppercase mb-1">Email Address</label>
+                      <input id="ComicCart-email" autoComplete="email" 
                         type="email" 
                         value={checkoutForm.email}
                         onChange={(e) => setCheckoutForm({...checkoutForm, email: e.target.value})}
@@ -306,8 +282,8 @@ export default function ComicCart() {
                     </div>
                     
                     <div>
-                      <label className="block text-black font-black uppercase mb-1">Shipping Address</label>
-                      <textarea 
+                      <label htmlFor="ComicCart-address" className="block text-black font-black uppercase mb-1">Shipping Address</label>
+                      <textarea id="ComicCart-address" autoComplete="street-address" 
                         value={checkoutForm.address}
                         onChange={(e) => setCheckoutForm({...checkoutForm, address: e.target.value})}
                         className="w-full px-4 py-3 bg-gray-50 border-4 border-black font-bold text-black focus:outline-none focus:border-[#FF0055] transition-colors resize-none"
@@ -317,6 +293,8 @@ export default function ComicCart() {
                       />
                     </div>
                     
+                    <PrivacyNote />
+
                     <button 
                       type="button"
                       onClick={handleCheckoutSubmit}

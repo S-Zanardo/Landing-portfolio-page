@@ -5,7 +5,9 @@ import {
   Github, Linkedin, Mail, Smartphone, Globe, Database,
   Zap, Layers, Shield, ChevronRight, Command, Cpu
 } from 'lucide-react';
-import ProgrammingImg from '../context/Programming.jpg';
+import itFlag from '../assets/it.svg';
+import usFlag from '../assets/us.svg';
+import ProgrammingImg from '../context/Programming.webp';
 
 import { useLanguage } from '../context/LanguageContext';
 
@@ -36,9 +38,9 @@ export default function Home() {
               title={language === 'en' ? "Switch to Italian" : "Passa all'inglese"}
             >
               {language === 'en' ? (
-                <img src="https://flagcdn.com/w80/it.png" alt="Italian Flag" className="w-full h-full object-cover" />
+                <img src={itFlag} alt="Italian Flag" className="w-full h-full object-cover" />
               ) : (
-                <img src="https://flagcdn.com/w80/us.png" alt="USA Flag" className="w-full h-full object-cover" />
+                <img src={usFlag} alt="USA Flag" className="w-full h-full object-cover" />
               )}
             </button>
             <a 
@@ -285,14 +287,15 @@ export default function Home() {
           
           <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 gap-4">
             <p className="text-xs text-[#8A8F98]">© {new Date().getFullYear()} Zanardo DEV. {t('rightsReserved')}</p>
-            <div className="flex gap-6">
-              <a href="https://github.com/S-Zanardo" target="_blank" rel="noopener noreferrer">
+            <div className="flex items-center gap-6">
+              <Link to="/privacy" className="text-xs text-[#8A8F98] hover:text-white transition-colors">{t('privacyPolicy')}</Link>
+              <a href="https://github.com/S-Zanardo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <Github className="w-4 h-4 text-[#8A8F98] hover:text-white cursor-pointer transition-colors" />
               </a>
-              <a href="https://www.linkedin.com/in/simone-zanardo-122b0b148/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.linkedin.com/in/simone-zanardo-122b0b148/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <Linkedin className="w-4 h-4 text-[#8A8F98] hover:text-white cursor-pointer transition-colors" />
               </a>
-              <a href="https://it.fiverr.com/s/jjzYjko" target="_blank" rel="noopener noreferrer">
+              <a href="https://it.fiverr.com/s/jjzYjko" target="_blank" rel="noopener noreferrer" aria-label="Fiverr">
                 <Globe className="w-4 h-4 text-[#8A8F98] hover:text-white cursor-pointer transition-colors" />
               </a>
             </div>

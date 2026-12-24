@@ -2,7 +2,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ShoppingCart, Search, Menu, Zap, Star, X, Loader2, Heart, Skull, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
+import { sendDemoEmail } from '../../lib/sendDemoEmail';
+import PrivacyNote from '../../components/PrivacyNote';
 import comicSpeechBubble from '../../context/comic-bubble.png';
 import { useComicCart } from '../../context/ComicCartContext';
 import { useCatalog } from './useCatalog';
@@ -70,37 +71,15 @@ export default function ComicStore() {
 
   const handleCatalogSubmit = async (e: React.FormEvent | React.MouseEvent) => {
     e.preventDefault();
-    console.log("Catalog submission started:", catalogForm);
     setIsSubmittingCatalog(true);
     
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      console.log("Checking EmailJS Keys for Comic Store:", { 
-        hasServiceId: !!serviceId, 
-        hasTemplateId: !!templateId, 
-        hasPublicKey: !!publicKey 
+      await sendDemoEmail({
+        user_name: catalogForm.name,
+        user_email: catalogForm.email,
+        project_type: "📖 Comic Store Free Catalog Request",
+        message: `Please send the catalog to the following address:\n${catalogForm.address}`
       });
-
-      if (serviceId && templateId && publicKey) {
-        const response = await emailjs.send(
-          serviceId,
-          templateId,
-          {
-            user_name: catalogForm.name,
-            user_email: catalogForm.email,
-            project_type: "📖 Comic Store Free Catalog Request",
-            message: `Please send the catalog to the following address:\n${catalogForm.address}`
-          },
-          publicKey
-        );
-        console.log("EmailJS Success Response:", response);
-      } else {
-        console.warn("EmailJS keys missing. Simulating email sending. Please check your environment variables.");
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      }
 
       setCatalogSuccess(true);
       setCatalogForm({ name: '', email: '', address: '' });
@@ -178,11 +157,11 @@ export default function ComicStore() {
           </div>
 
           <div className="hidden md:flex items-center gap-8 font-bold uppercase tracking-wide text-sm">
-            <a href="#" className="hover:text-[#FFE600] transition-colors">New Releases</a>
-            <a href="#" className="hover:text-[#FFE600] transition-colors">Marvel</a>
-            <a href="#" className="hover:text-[#FFE600] transition-colors">DC</a>
-            <a href="#" className="hover:text-[#FFE600] transition-colors">Manga</a>
-            <a href="#" className="hover:text-[#FFE600] transition-colors text-[#FF0055]">Sale</a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-[#FFE600] transition-colors">New Releases</a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-[#FFE600] transition-colors">Marvel</a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-[#FFE600] transition-colors">DC</a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-[#FFE600] transition-colors">Manga</a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-[#FFE600] transition-colors text-[#FF0055]">Sale</a>
           </div>
 
           <div className="flex items-center gap-6">
@@ -250,7 +229,7 @@ export default function ComicStore() {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-12">
             <h2 className="font-comic text-5xl text-white">Trending Now</h2>
-            <a href="#" className="text-[#FFE600] font-bold uppercase tracking-wide hover:underline">View All</a>
+            <a href="#" onClick={(e) => e.preventDefault()} className="text-[#FFE600] font-bold uppercase tracking-wide hover:underline">View All</a>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -494,8 +473,8 @@ export default function ComicStore() {
                   
                   <div className="space-y-4 text-left">
                     <div>
-                      <label className="block text-black font-black uppercase mb-1">Full Name</label>
-                      <input 
+                      <label htmlFor="ComicStore-name" className="block text-black font-black uppercase mb-1">Full Name</label>
+                      <input id="ComicStore-name" autoComplete="name" 
                         type="text" 
                         value={catalogForm.name}
                         onChange={(e) => setCatalogForm({...catalogForm, name: e.target.value})}
@@ -506,8 +485,8 @@ export default function ComicStore() {
                     </div>
                     
                     <div>
-                      <label className="block text-black font-black uppercase mb-1">Email Address</label>
-                      <input 
+                      <label htmlFor="ComicStore-email" className="block text-black font-black uppercase mb-1">Email Address</label>
+                      <input id="ComicStore-email" autoComplete="email" 
                         type="email" 
                         value={catalogForm.email}
                         onChange={(e) => setCatalogForm({...catalogForm, email: e.target.value})}
@@ -525,8 +504,8 @@ export default function ComicStore() {
                     </div>
                     
                     <div>
-                      <label className="block text-black font-black uppercase mb-1">Shipping Address</label>
-                      <textarea 
+                      <label htmlFor="ComicStore-address" className="block text-black font-black uppercase mb-1">Shipping Address</label>
+                      <textarea id="ComicStore-address" autoComplete="street-address" 
                         value={catalogForm.address}
                         onChange={(e) => setCatalogForm({...catalogForm, address: e.target.value})}
                         className="w-full px-4 py-3 bg-gray-50 border-4 border-black font-bold text-black focus:outline-none focus:border-[#FF0055] transition-colors resize-none"
@@ -536,6 +515,8 @@ export default function ComicStore() {
                       />
                     </div>
                     
+                    <PrivacyNote />
+
                     <button 
                       type="button"
                       onClick={handleCatalogSubmit}

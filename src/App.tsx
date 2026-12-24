@@ -1,12 +1,12 @@
-import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Code2, Camera, Utensils, ShoppingBag, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
-import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { ComicCartProvider } from './context/ComicCartContext';
 import { Analytics } from '@vercel/analytics/react';
+import PageMeta from './components/PageMeta';
 
 // Pages
 import Home from './pages/Home';
+import Privacy from './pages/Privacy';
+import NotFound from './pages/NotFound';
 import Restaurant from './pages/demos/Restaurant';
 import RestaurantMenu from './pages/demos/RestaurantMenu';
 import Photographer from './pages/demos/Photographer';
@@ -33,9 +33,11 @@ export default function App() {
     <Router>
       <ScrollToTop />
       <LanguageProvider>
+        <PageMeta />
         <ComicCartProvider>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/privacy" element={<Privacy />} />
             <Route path="/demo/restaurant" element={<Restaurant />} />
             <Route path="/demo/restaurant/menu" element={<RestaurantMenu />} />
             <Route path="/demo/photographer" element={<Photographer />} />
@@ -43,6 +45,7 @@ export default function App() {
             <Route path="/demo/comic-store/product/:id" element={<ComicProduct />} />
             <Route path="/demo/comic-store/cart" element={<ComicCart />} />
             <Route path="/demo/comic-store/search" element={<ComicSearch />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
           <Analytics />
         </ComicCartProvider>

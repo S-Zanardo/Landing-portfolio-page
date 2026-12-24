@@ -2,7 +2,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Camera, Instagram, Mail, Twitter, Menu, X, Linkedin, Loader2, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import React, { useState, useRef, useEffect } from 'react';
-import emailjs from '@emailjs/browser';
+import { sendDemoEmail } from '../../lib/sendDemoEmail';
+import PrivacyNote from '../../components/PrivacyNote';
 
 function GalleryItem({ item, index }: { item: { src: string, description: string }, index: number, key?: React.Key }) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -156,37 +157,15 @@ export default function Photographer() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submission started with data:", formData);
     setIsSubmitting(true);
     
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      console.log("Checking EmailJS Keys for Photographer:", { 
-        hasServiceId: !!serviceId, 
-        hasTemplateId: !!templateId, 
-        hasPublicKey: !!publicKey 
+      await sendDemoEmail({
+        user_name: `${formData.firstName} ${formData.lastName}`,
+        user_email: formData.email,
+        message: formData.message,
+        project_type: "📸 Photography Portfolio Inquiry"
       });
-
-      if (serviceId && templateId && publicKey) {
-        const response = await emailjs.send(
-          serviceId,
-          templateId,
-          {
-            user_name: `${formData.firstName} ${formData.lastName}`,
-            user_email: formData.email,
-            message: formData.message,
-            project_type: "📸 Photography Portfolio Inquiry"
-          },
-          publicKey
-        );
-        console.log("EmailJS Success Response:", response);
-      } else {
-        console.warn("EmailJS keys missing. Simulating email sending. Please check your environment variables.");
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      }
 
       setIsSuccess(true);
       setFormData({ firstName: '', lastName: '', email: '', message: '' });
@@ -341,8 +320,8 @@ export default function Photographer() {
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-2">
-                  <label className="text-xs tracking-widest uppercase text-gray-500">First Name</label>
-                  <input 
+                  <label htmlFor="Photographer-firstName" className="text-xs tracking-widest uppercase text-gray-500">First Name</label>
+                  <input id="Photographer-firstName" autoComplete="given-name" 
                     type="text" 
                     name="firstName"
                     value={formData.firstName}
@@ -352,8 +331,8 @@ export default function Photographer() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs tracking-widest uppercase text-gray-500">Last Name</label>
-                  <input 
+                  <label htmlFor="Photographer-lastName" className="text-xs tracking-widest uppercase text-gray-500">Last Name</label>
+                  <input id="Photographer-lastName" autoComplete="family-name" 
                     type="text" 
                     name="lastName"
                     value={formData.lastName}
@@ -364,8 +343,8 @@ export default function Photographer() {
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-xs tracking-widest uppercase text-gray-500">Email Address</label>
-                <input 
+                <label htmlFor="Photographer-email" className="text-xs tracking-widest uppercase text-gray-500">Email Address</label>
+                <input id="Photographer-email" autoComplete="email" 
                   type="email" 
                   name="email"
                   value={formData.email}
@@ -382,8 +361,8 @@ export default function Photographer() {
                 )}
               </div>
               <div className="space-y-2">
-                <label className="text-xs tracking-widest uppercase text-gray-500">Project Description</label>
-                <textarea 
+                <label htmlFor="Photographer-message" className="text-xs tracking-widest uppercase text-gray-500">Project Description</label>
+                <textarea id="Photographer-message" 
                   rows={4} 
                   name="message"
                   value={formData.message}
@@ -393,6 +372,7 @@ export default function Photographer() {
                   placeholder="Tell me about your vision..."
                 ></textarea>
               </div>
+              <PrivacyNote />
               <button 
                 type="submit" 
                 disabled={isSubmitting || !isFormValid}
@@ -433,19 +413,19 @@ export default function Photographer() {
                 <Mail className="w-5 h-5" /> Contattami
               </button>
             </div>
-            <a href="mailto:hello@elenavance.com" className="text-xl sm:text-2xl md:text-3xl underline decoration-1 underline-offset-8 hover:text-gray-600 transition-colors break-all sm:break-normal">
-              hello@elenavance.com
+            <a href="mailto:request@photographergirl.example" className="text-xl sm:text-2xl md:text-3xl underline decoration-1 underline-offset-8 hover:text-gray-600 transition-colors break-all sm:break-normal">
+              request@photographergirl.example
             </a>
           </div>
           
           <div className="flex gap-4 w-full justify-start md:w-auto md:justify-end flex-wrap">
-            <a href="#" className="w-12 h-12 border border-black rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-colors">
+            <a href="#" onClick={(e) => e.preventDefault()} aria-label="Instagram" className="w-12 h-12 border border-black rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-colors">
               <Instagram className="w-5 h-5" />
             </a>
-            <a href="#" className="w-12 h-12 border border-black rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-colors">
+            <a href="#" onClick={(e) => e.preventDefault()} aria-label="Twitter" className="w-12 h-12 border border-black rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-colors">
               <Twitter className="w-5 h-5" />
             </a>
-            <a href="#" className="w-12 h-12 border border-black rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-colors">
+            <a href="#" onClick={(e) => e.preventDefault()} aria-label="Linkedin" className="w-12 h-12 border border-black rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-colors">
               <Linkedin className="w-5 h-5" />
             </a>
           </div>
