@@ -1,9 +1,9 @@
 export const PRIVACY_CONTROLLER = 'Simone Zanardo (Zanardo DEV)';
 
-// Contatto per le richieste privacy. Per usare un'email: { label: 'nome@esempio.it', url: 'mailto:nome@esempio.it' }
+// Contatto per le richieste privacy
 export const PRIVACY_CONTACT = {
-  label: 'LinkedIn',
-  url: 'https://www.linkedin.com/in/simone-zanardo-122b0b148/',
+  label: 'simone.zanardo92@gmail.com',
+  url: 'mailto:simone.zanardo92@gmail.com',
 };
 
 interface PrivacyContent {

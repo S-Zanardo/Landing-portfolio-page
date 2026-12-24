@@ -30,7 +30,7 @@ export default function Privacy() {
             <p><span className="text-[#8A8F98]">{content.controllerLabel}:</span> {PRIVACY_CONTROLLER}</p>
             <p>
               <span className="text-[#8A8F98]">{content.contactLabel}:</span>{' '}
-              <a href={PRIVACY_CONTACT.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+              <a href={PRIVACY_CONTACT.url} className="underline underline-offset-4 break-all">
                 {PRIVACY_CONTACT.label}
               </a>
             </p>
