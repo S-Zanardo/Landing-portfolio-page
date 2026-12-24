@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ShoppingCart, Search, Menu, Zap, Star, X, Loader2, Heart, Skull, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
+import { sendDemoEmail } from '../../lib/sendDemoEmail';
 import PrivacyNote from '../../components/PrivacyNote';
 import comicSpeechBubble from '../../context/comic-bubble.png';
 import { useComicCart } from '../../context/ComicCartContext';
@@ -74,26 +74,12 @@ export default function ComicStore() {
     setIsSubmittingCatalog(true);
     
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      if (serviceId && templateId && publicKey) {
-        await emailjs.send(
-          serviceId,
-          templateId,
-          {
-            user_name: catalogForm.name,
-            user_email: catalogForm.email,
-            project_type: "📖 Comic Store Free Catalog Request",
-            message: `Please send the catalog to the following address:\n${catalogForm.address}`
-          },
-          publicKey
-        );
-      } else {
-        console.warn("EmailJS keys missing. Simulating email sending. Please check your environment variables.");
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      }
+      await sendDemoEmail({
+        user_name: catalogForm.name,
+        user_email: catalogForm.email,
+        project_type: "📖 Comic Store Free Catalog Request",
+        message: `Please send the catalog to the following address:\n${catalogForm.address}`
+      });
 
       setCatalogSuccess(true);
       setCatalogForm({ name: '', email: '', address: '' });

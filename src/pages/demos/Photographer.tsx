@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Camera, Instagram, Mail, Twitter, Menu, X, Linkedin, Loader2, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import React, { useState, useRef, useEffect } from 'react';
-import emailjs from '@emailjs/browser';
+import { sendDemoEmail } from '../../lib/sendDemoEmail';
 import PrivacyNote from '../../components/PrivacyNote';
 
 function GalleryItem({ item, index }: { item: { src: string, description: string }, index: number, key?: React.Key }) {
@@ -160,26 +160,12 @@ export default function Photographer() {
     setIsSubmitting(true);
     
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      if (serviceId && templateId && publicKey) {
-        await emailjs.send(
-          serviceId,
-          templateId,
-          {
-            user_name: `${formData.firstName} ${formData.lastName}`,
-            user_email: formData.email,
-            message: formData.message,
-            project_type: "📸 Photography Portfolio Inquiry"
-          },
-          publicKey
-        );
-      } else {
-        console.warn("EmailJS keys missing. Simulating email sending. Please check your environment variables.");
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      }
+      await sendDemoEmail({
+        user_name: `${formData.firstName} ${formData.lastName}`,
+        user_email: formData.email,
+        message: formData.message,
+        project_type: "📸 Photography Portfolio Inquiry"
+      });
 
       setIsSuccess(true);
       setFormData({ firstName: '', lastName: '', email: '', message: '' });

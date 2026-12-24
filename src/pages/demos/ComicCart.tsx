@@ -3,7 +3,7 @@ import { ArrowLeft, Trash2, ShoppingBag, CheckCircle, X, Loader2 } from 'lucide-
 import { Link } from 'react-router-dom';
 import { useComicCart } from '../../context/ComicCartContext';
 import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
+import { sendDemoEmail } from '../../lib/sendDemoEmail';
 import PrivacyNote from '../../components/PrivacyNote';
 
 export default function ComicCart() {
@@ -34,10 +34,6 @@ export default function ComicCart() {
     setIsSubmittingCheckout(true);
     
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
       const orderDetails = items.map(item => `${item.quantity}x ${item.title} (${item.price})`).join('\n');
       const total = (cartTotal + (cartTotal > 50 ? 0 : 15)).toFixed(2);
 
@@ -48,18 +44,7 @@ export default function ComicCart() {
         message: `Shipping Address:\n${checkoutForm.address}\n\nOrder Details:\n${orderDetails}\n\nTotal: $${total}`
       };
 
-
-      if (serviceId && templateId && publicKey) {
-        await emailjs.send(
-          serviceId,
-          templateId,
-          templateParams,
-          publicKey
-        );
-      } else {
-        console.warn("EmailJS keys missing. Simulating email sending.");
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      }
+      await sendDemoEmail(templateParams);
 
       setCheckoutSuccess(true);
       setCheckoutForm({ name: '', email: '', address: '' });

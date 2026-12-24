@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ChefHat, Clock, MapPin, Phone, Star, Utensils, X, Calendar, Users, Check, Mail, BookOpen, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import emailjs from '@emailjs/browser';
+import { sendDemoEmail } from '../../lib/sendDemoEmail';
 import PrivacyNote from '../../components/PrivacyNote';
 import Papa from 'papaparse';
 
@@ -118,28 +118,12 @@ export default function Restaurant() {
     setIsSubmitting(true);
     
     try {
-      // Check if EmailJS is configured
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      if (serviceId && templateId && publicKey) {
-        await emailjs.send(
-          serviceId,
-          templateId,
-          {
-            user_name: "Restaurant Guest",
-            user_email: email,
-            project_type: "🍽️ Restaurant Reservation",
-            message: `Reservation Details:\nDate: ${selectedDate?.toLocaleDateString()}\nTime: ${selectedTime}\nParty Size: ${partySize} Guests`,
-          },
-          publicKey
-        );
-      } else {
-        // Fallback simulation if keys are missing
-        console.warn("EmailJS keys missing. Simulating email sending. Please check your environment variables.");
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      }
+      await sendDemoEmail({
+        user_name: "Restaurant Guest",
+        user_email: email,
+        project_type: "🍽️ Restaurant Reservation",
+        message: `Reservation Details:\nDate: ${selectedDate?.toLocaleDateString()}\nTime: ${selectedTime}\nParty Size: ${partySize} Guests`,
+      });
 
       setBookingStep('success');
       setTimeout(() => {
