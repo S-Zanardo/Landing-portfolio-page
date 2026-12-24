@@ -3,6 +3,7 @@ import { ArrowLeft, ChefHat, Clock, MapPin, Phone, Star, Utensils, X, Calendar, 
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
+import PrivacyNote from '../../components/PrivacyNote';
 import Papa from 'papaparse';
 
 const GOOGLE_SHEETS_CSV_URL: string = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR2z_mLEfl3Zu6i-irGSqf2oWshwyO7efbCnurI3Peo2p_cbvBjgYPWs1oBeWRXcg9qZjO-XE6ewQVp/pub?output=csv";
@@ -122,14 +123,8 @@ export default function Restaurant() {
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
       const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-      console.log("Checking EmailJS Keys:", { 
-        hasServiceId: !!serviceId, 
-        hasTemplateId: !!templateId, 
-        hasPublicKey: !!publicKey 
-      });
-
       if (serviceId && templateId && publicKey) {
-        const response = await emailjs.send(
+        await emailjs.send(
           serviceId,
           templateId,
           {
@@ -140,7 +135,6 @@ export default function Restaurant() {
           },
           publicKey
         );
-        console.log("EmailJS Success Response:", response);
       } else {
         // Fallback simulation if keys are missing
         console.warn("EmailJS keys missing. Simulating email sending. Please check your environment variables.");
@@ -310,10 +304,10 @@ export default function Restaurant() {
 
                     {/* Email Input */}
                     <div className={!selectedTime ? 'opacity-50 pointer-events-none' : ''}>
-                      <label className="flex items-center gap-2 text-sm font-sans font-bold text-gray-500 uppercase tracking-wider mb-4">
+                      <label htmlFor="Restaurant-email" className="flex items-center gap-2 text-sm font-sans font-bold text-gray-500 uppercase tracking-wider mb-4">
                         <Mail className="w-4 h-4" /> Email Address
                       </label>
-                      <input
+                      <input id="Restaurant-email" autoComplete="email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -328,6 +322,7 @@ export default function Restaurant() {
                       {email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && (
                         <p className="text-red-500 text-xs mt-2 font-sans font-medium">Inserisci un indirizzo email valido.</p>
                       )}
+                      <PrivacyNote className="mt-4" />
                     </div>
                   </div>
                 )}
