@@ -427,8 +427,8 @@ export default function Photographer() {
                 <Mail className="w-5 h-5" /> Contattami
               </button>
             </div>
-            <a href="mailto:hello@elenavance.com" className="text-xl sm:text-2xl md:text-3xl underline decoration-1 underline-offset-8 hover:text-gray-600 transition-colors break-all sm:break-normal">
-              hello@elenavance.com
+            <a href="mailto:request@photographergirl.example" className="text-xl sm:text-2xl md:text-3xl underline decoration-1 underline-offset-8 hover:text-gray-600 transition-colors break-all sm:break-normal">
+              request@photographergirl.example
             </a>
           </div>
           
