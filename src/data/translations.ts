@@ -27,7 +27,11 @@ export const translations = {
     restaurant: "Restaurant",
     portfolio: "Portfolio",
     ecommerce: "E-commerce",
-    rightsReserved: "All rights reserved."
+    rightsReserved: "All rights reserved.",
+    privacyPolicy: "Privacy Policy",
+    backHome: "Back to home",
+    notFoundTitle: "Page not found",
+    notFoundDesc: "The page you are looking for doesn't exist or has been moved."
   },
   it: {
     hireMe: "Assumimi su Fiverr",
@@ -57,6 +61,10 @@ export const translations = {
     restaurant: "Ristorante",
     portfolio: "Portfolio",
     ecommerce: "E-commerce",
-    rightsReserved: "Tutti i diritti riservati."
+    rightsReserved: "Tutti i diritti riservati.",
+    privacyPolicy: "Informativa privacy",
+    backHome: "Torna alla home",
+    notFoundTitle: "Pagina non trovata",
+    notFoundDesc: "La pagina che cerchi non esiste o è stata spostata."
   }
 };

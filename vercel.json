@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/demo/restaurant", "destination": "/index.html" },
+    { "source": "/demo/restaurant/menu", "destination": "/index.html" },
+    { "source": "/demo/photographer", "destination": "/index.html" },
+    { "source": "/demo/comic-store", "destination": "/index.html" },
+    { "source": "/demo/comic-store/cart", "destination": "/index.html" },
+    { "source": "/demo/comic-store/search", "destination": "/index.html" },
+    { "source": "/demo/comic-store/product/:id", "destination": "/index.html" }
+  ]
+}
